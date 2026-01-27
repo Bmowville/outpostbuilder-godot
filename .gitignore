@@ -1,0 +1,14 @@
+﻿# Godot 4
+.godot/
+.import/
+export/
+*.tmp
+.DS_Store
+
+# Editor cruft
+*.log
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
