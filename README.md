@@ -13,6 +13,12 @@ Goal: a build-mode UI that lets you place structures, craft items, and unlock ne
 3. Open `project.godot` in Godot.
 4. Press Play.
 
+## Prototype scope
+- Camera navigation for surveying the build area
+- Build-mode placement with ghost previews and rotation
+- Resource collection that feeds structure construction
+- Tier unlocks that add new building options over time
+
 ## Project structure
 - `main.tscn` - main scene entry point
 - `scenes/` - scenes (UI, world, build mode)
