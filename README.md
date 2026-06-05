@@ -19,6 +19,12 @@ Goal: a build-mode UI that lets you place structures, craft items, and unlock ne
 - Resource collection that feeds structure construction
 - Tier unlocks that add new building options over time
 
+## Core loop
+1. Survey the outpost site.
+2. Place basic structures to establish production.
+3. Convert gathered resources into new buildings.
+4. Unlock higher tiers as the outpost becomes self-sustaining.
+
 ## Project structure
 - `main.tscn` - main scene entry point
 - `scenes/` - scenes (UI, world, build mode)
