@@ -38,3 +38,6 @@ Godot generates `.godot/` and import caches automatically. Those are ignored by 
 - Build Mode UI: select structure → ghost preview → place
 - Resource loop: gather → craft → build
 - Progression: unlock tiers (stages) with new buildings and tech
+
+## License
+MIT License. See [LICENSE](LICENSE).
