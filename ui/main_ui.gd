@@ -89,6 +89,7 @@ func _init_beep() -> void:
     gen.mix_rate = 44100
     gen.buffer_length = 0.2
     _beep_player = AudioStreamPlayer.new()
+    _beep_player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
     _beep_player.stream = gen
     _beep_player.bus = "Master"
     add_child(_beep_player)

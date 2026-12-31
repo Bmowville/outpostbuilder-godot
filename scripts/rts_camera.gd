@@ -8,7 +8,7 @@ extends Node3D
 @export var edge_scroll_margin: float = 16.0
 @export var edge_scroll_speed: float = 1.0
 
-var edge_scroll_enabled: bool = true
+var edge_scroll_enabled: bool = false
 var _target_position: Vector3
 var _target_yaw: float = 0.0
 var _target_zoom: float = 18.0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/building.gd" id=1]
 [ext_resource type="Material" path="res://assets/materials/extractor.tres" id=2]
@@ -11,6 +11,17 @@ bottom_radius = 0.6
 [sub_resource type="CylinderShape3D" id=2]
 height = 0.8
 radius = 0.6
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.14, 0.21, 0.27, 1)
+metallic = 0.35
+roughness = 0.48
+
+[sub_resource type="CylinderMesh" id="rim"]
+top_radius = 0.62
+bottom_radius = 0.62
+height = 0.12
+radial_segments = 12
 
 [node name="Extractor" type="StaticBody3D"]
 script = ExtResource(1)
@@ -25,3 +36,13 @@ material_override = ExtResource(2)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource(2)
+
+[node name="SteelBase" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.33, 0)
+mesh = SubResource("rim")
+material_override = SubResource("steel")
+
+[node name="SteelTop" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.31, 0)
+mesh = SubResource("rim")
+material_override = SubResource("steel")

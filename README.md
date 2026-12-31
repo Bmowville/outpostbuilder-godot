@@ -2,9 +2,13 @@
 
 Build a small outpost in Godot 4.6. Place generators, mine materials and add batteries to store more power. The start scene is [scenes/main.tscn](scenes/main.tscn).
 
+[Play in a desktop browser](https://bmowville.github.io/outpostbuilder-godot/) | [Build and gameplay tests](https://github.com/Bmowville/outpostbuilder-godot/actions/workflows/game.yml)
+
+![Two extractors mining the green patch next to the generators and battery in Chrome](docs/gameplay.png)
+
 ## First build
 
-Open project.godot in Godot 4.6 and press F5. Press B, then 3. Left click two open spots to place two generators. Each one costs 10 of your 50 materials. Keep at least 20 materials on hand to unlock the second tier.
+Open the browser game and click inside it, or open project.godot in Godot 4.6 and press F5. Press B, then 3. Left click two open spots to place two generators. Each one costs 10 of your 50 materials. Keep at least 20 materials on hand to unlock the second tier.
 
 Press 4 and place an extractor on a green patch. One patch is northwest of the starting point and the other is southeast. Each extractor produces 0.6 units per second. Watch the materials counter climb. A battery raises the amount of power you can store.
 
@@ -15,7 +19,7 @@ Press 4 and place an extractor on a green patch. One patch is northwest of the s
 | W, A, S, D | Move the camera |
 | Q and E | Turn the camera |
 | Mouse wheel | Zoom |
-| T | Toggle scrolling at the edge of the screen |
+| T | Toggle edge scrolling (off at the start) |
 | B or Escape | Toggle build mode or leave it |
 | 1, 2, 3 | Select floor, wall or generator |
 | 4, 5 | Select extractor or battery after unlocking tier 2 |

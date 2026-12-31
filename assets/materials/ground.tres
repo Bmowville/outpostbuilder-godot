@@ -1,6 +1,20 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[sub_resource type="Shader" id="terrain"]
+code = "shader_type spatial;
+varying vec2 ground;
+void vertex(){
+    ground = VERTEX.xz;
+}
+void fragment(){
+    vec2 width = max(fwidth(ground), vec2(0.001));
+    vec2 to_edge = abs(fract(ground) - 0.5) / width;
+    float grid = 1.0 - smoothstep(0.0, 0.95, min(to_edge.x, to_edge.y));
+    float grain = 0.5 + 0.5*sin(ground.x * 0.74 + sin(ground.y * 0.94)) * cos(ground.y * 0.63);
+    ALBEDO = mix(vec3(0.051, 0.09, 0.12), vec3(0.072, 0.135, 0.155), grain);
+    ALBEDO += vec3(0.025, 0.045, 0.05) * grid;
+    ROUGHNESS = 0.94;
+}"
 
 [resource]
-albedo_color = Color(0.78, 0.82, 0.9, 1)
-roughness = 0.9
-metallic = 0.0
+shader = SubResource("terrain")
