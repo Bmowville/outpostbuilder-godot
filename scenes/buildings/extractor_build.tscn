@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/building.gd" id=1]
+[ext_resource type="Material" path="res://assets/materials/extractor.tres" id=2]
+
+[sub_resource type="CylinderMesh" id=1]
+height = 0.8
+top_radius = 0.6
+bottom_radius = 0.6
+
+[sub_resource type="CylinderShape3D" id=2]
+height = 0.8
+radius = 0.6
+
+[node name="Extractor" type="StaticBody3D"]
+script = ExtResource(1)
+building_id = "extractor"
+cost_materials = 8
+materials_per_sec = 0.6
+requires_patch = true
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource(1)
+material_override = ExtResource(2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource(2)

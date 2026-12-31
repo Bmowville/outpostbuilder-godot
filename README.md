@@ -1,46 +1,39 @@
-﻿# OutpostBuilder (Godot 4)
+# Outpost Builder
 
-A small 3D base-builder prototype in Godot 4.  
-Goal: a build-mode UI that lets you place structures, craft items, and unlock new stages as the outpost grows.
+Build a small outpost in Godot 4.6. Place generators, mine materials and add batteries to store more power. The start scene is [scenes/main.tscn](scenes/main.tscn).
 
-Current state: the project opens an empty `Node3D` scene. The gameplay systems below are planned and not implemented yet.
+## First build
 
-## Tech
-- Godot 4 (Forward+ renderer)
-- Language: GDScript (for now)
+Open project.godot in Godot 4.6 and press F5. Press B, then 3. Left click two open spots to place two generators. Each one costs 10 of your 50 materials. Keep at least 20 materials on hand to unlock the second tier.
 
-## Getting started
-1. Install Godot 4.x (standard build is fine).
-2. Clone this repo.
-3. Open `project.godot` in Godot.
-4. Press Play.
+Press 4 and place an extractor on a green patch. One patch is northwest of the starting point and the other is southeast. Each extractor produces 0.6 units per second. Watch the materials counter climb. A battery raises the amount of power you can store.
 
-## Planned prototype scope
-- Camera navigation for surveying the build area
-- Build-mode placement with ghost previews and rotation
-- Resource collection that feeds structure construction
-- Tier unlocks that add new building options over time
+## Controls
 
-## Core loop
-1. Survey the outpost site.
-2. Place basic structures to establish production.
-3. Convert gathered resources into new buildings.
-4. Unlock higher tiers as the outpost becomes self-sustaining.
+| Key | Action |
+| --- | --- |
+| W, A, S, D | Move the camera |
+| Q and E | Turn the camera |
+| Mouse wheel | Zoom |
+| T | Toggle scrolling at the edge of the screen |
+| B or Escape | Toggle build mode or leave it |
+| 1, 2, 3 | Select floor, wall or generator |
+| 4, 5 | Select extractor or battery after unlocking tier 2 |
+| R | Rotate the preview |
+| Left click | Place a building |
+| Right click | Remove a building and recover half its cost, rounded down |
 
-## Project structure
-- `project.godot` - Godot project configuration
-- `main.tscn` - current empty `Node3D` scene
-- `icon.svg` - project icon
+## Check the game
 
-The planned implementation will add `scenes/`, `scripts/`, and `assets/` as the prototype grows.
+Run these commands in the project folder with the standard Godot 4.6 editor on your path.
 
-## Git notes
-Godot generates `.godot/` and import caches automatically. Those are ignored by `.gitignore`.
+```sh
+godot --headless --import
+godot --headless --script res://tests/gameplay.gd --quit-after 90
+```
 
-## Roadmap (next)
-- Build Mode UI: select structure → ghost preview → place
-- Resource loop: gather → craft → build
-- Progression: unlock tiers (stages) with new buildings and tech
+The test loads the start scene, places buildings, rejects a blocked spot, checks the tier unlock and verifies that the generators, extractor and battery work. Look for the line starting with `PASS`.
 
-## License
-MIT License. See [LICENSE](LICENSE).
+The game is a prototype. Closing it ends the session. There is no save file yet.
+
+[MIT license](LICENSE)

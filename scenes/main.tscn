@@ -1,0 +1,281 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id=1]
+[ext_resource type="Script" path="res://scripts/build_system.gd" id=2]
+[ext_resource type="Script" path="res://scripts/rts_camera.gd" id=3]
+[ext_resource type="Script" path="res://ui/main_ui.gd" id=4]
+[ext_resource type="Environment" path="res://assets/environment.tres" id=5]
+[ext_resource type="Material" path="res://assets/materials/ground.tres" id=6]
+[ext_resource type="Script" path="res://scripts/resource_patch.gd" id=7]
+[ext_resource type="Material" path="res://assets/materials/resource_patch.tres" id=8]
+[ext_resource type="Material" path="res://assets/materials/prop_metal.tres" id=9]
+
+[sub_resource type="PlaneMesh" id=1]
+size = Vector2(200, 200)
+
+[sub_resource type="BoxShape3D" id=2]
+size = Vector3(200, 2, 200)
+
+[sub_resource type="CylinderMesh" id=3]
+height = 0.1
+top_radius = 3.5
+bottom_radius = 3.5
+
+[sub_resource type="CylinderShape3D" id=4]
+radius = 3.5
+height = 0.2
+
+[sub_resource type="BoxMesh" id=5]
+size = Vector3(2, 2.5, 2)
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource(5)
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+light_energy = 2.2
+light_color = Color(1, 0.98, 0.92, 1)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource(1)
+material_override = ExtResource(6)
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
+position = Vector3(0, -1, 0)
+shape = SubResource(2)
+
+[node name="ResourcePatches" type="Node3D" parent="."]
+
+[node name="PatchA" type="Area3D" parent="ResourcePatches"]
+script = ExtResource(7)
+collision_layer = 4
+collision_mask = 0
+position = Vector3(-18, 0.05, -12)
+
+[node name="PatchAMesh" type="MeshInstance3D" parent="ResourcePatches/PatchA"]
+mesh = SubResource(3)
+material_override = ExtResource(8)
+
+[node name="PatchACollision" type="CollisionShape3D" parent="ResourcePatches/PatchA"]
+shape = SubResource(4)
+
+[node name="PatchB" type="Area3D" parent="ResourcePatches"]
+script = ExtResource(7)
+collision_layer = 4
+collision_mask = 0
+position = Vector3(22, 0.05, 18)
+
+[node name="PatchBMesh" type="MeshInstance3D" parent="ResourcePatches/PatchB"]
+mesh = SubResource(3)
+material_override = ExtResource(8)
+
+[node name="PatchBCollision" type="CollisionShape3D" parent="ResourcePatches/PatchB"]
+shape = SubResource(4)
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="PropTower" type="MeshInstance3D" parent="Props"]
+mesh = SubResource(5)
+material_override = ExtResource(9)
+position = Vector3(12, 1.25, -18)
+
+[node name="PropTower2" type="MeshInstance3D" parent="Props"]
+mesh = SubResource(5)
+material_override = ExtResource(9)
+position = Vector3(-24, 1.25, 10)
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource(3)
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 0.8, 0.6, 0, -0.6, 0.8, 0, 12, 18)
+current = true
+
+[node name="GameManager" type="Node3D" parent="."]
+script = ExtResource(1)
+sun_path = NodePath("../Sun")
+environment_path = NodePath("../WorldEnvironment")
+
+[node name="BuildSystem" type="Node3D" parent="."]
+script = ExtResource(2)
+game_manager_path = NodePath("../GameManager")
+camera_path = NodePath("../CameraRig/Camera3D")
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource(4)
+game_manager_path = NodePath("../GameManager")
+build_system_path = NodePath("../BuildSystem")
+
+[node name="Root" type="Control" parent="UI"]
+mouse_filter = 2
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="ResourcePanel" type="Panel" parent="UI/Root"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 16
+offset_top = 16
+offset_right = 260
+offset_bottom = 90
+
+[node name="MaterialsLabel" type="Label" parent="UI/Root/ResourcePanel"]
+text = "Materials"
+offset_left = 12
+offset_top = 10
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+
+[node name="MaterialsValue" type="Label" parent="UI/Root/ResourcePanel"]
+text = "0"
+offset_left = 140
+offset_top = 10
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+
+[node name="PowerLabel" type="Label" parent="UI/Root/ResourcePanel"]
+text = "Power"
+offset_left = 12
+offset_top = 38
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+
+[node name="PowerValue" type="Label" parent="UI/Root/ResourcePanel"]
+text = "0"
+offset_left = 140
+offset_top = 38
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+
+[node name="TimePanel" type="Panel" parent="UI/Root"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220
+offset_top = 16
+offset_right = -16
+offset_bottom = 80
+
+[node name="DayValue" type="Label" parent="UI/Root/TimePanel"]
+text = "Day 1"
+offset_left = 16
+offset_top = 8
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+
+[node name="TimeValue" type="Label" parent="UI/Root/TimePanel"]
+text = "06:00"
+offset_left = 16
+offset_top = 34
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+
+[node name="TierPanel" type="Panel" parent="UI/Root"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220
+offset_top = 88
+offset_right = -16
+offset_bottom = 130
+
+[node name="TierValue" type="Label" parent="UI/Root/TierPanel"]
+text = "Tier 1"
+offset_left = 16
+offset_top = 8
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+
+[node name="ObjectivePanel" type="Panel" parent="UI/Root"]
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 16
+offset_top = 100
+offset_right = 420
+offset_bottom = 160
+
+[node name="ObjectiveLabel" type="Label" parent="UI/Root/ObjectivePanel"]
+text = "Objective:"
+autowrap_mode = 3
+offset_left = 12
+offset_top = 8
+offset_right = 392
+offset_bottom = 50
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+
+[node name="BuildPanel" type="Panel" parent="UI/Root"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -80
+offset_top = 16
+offset_right = 80
+offset_bottom = 46
+
+[node name="BuildModeValue" type="Label" parent="UI/Root/BuildPanel"]
+text = "EXPLORE"
+offset_left = 10
+offset_top = 6
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+
+[node name="Hotbar" type="Panel" parent="UI/Root"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -360
+offset_top = -80
+offset_right = 360
+offset_bottom = -20
+
+[node name="FloorButton" type="Button" parent="UI/Root/Hotbar"]
+text = "1 Floor (1)"
+offset_left = 8
+offset_top = 6
+offset_right = 132
+offset_bottom = 50
+
+[node name="WallButton" type="Button" parent="UI/Root/Hotbar"]
+text = "2 Wall (2)"
+offset_left = 140
+offset_top = 6
+offset_right = 264
+offset_bottom = 50
+
+[node name="GeneratorButton" type="Button" parent="UI/Root/Hotbar"]
+text = "3 Generator (10)"
+offset_left = 272
+offset_top = 6
+offset_right = 416
+offset_bottom = 50
+
+[node name="ExtractorButton" type="Button" parent="UI/Root/Hotbar"]
+text = "4 Extractor (8) [T2]"
+offset_left = 424
+offset_top = 6
+offset_right = 568
+offset_bottom = 50
+
+[node name="BatteryButton" type="Button" parent="UI/Root/Hotbar"]
+text = "5 Battery (6) [T2]"
+offset_left = 576
+offset_top = 6
+offset_right = 720
+offset_bottom = 50
+
+[node name="ErrorLabel" type="Label" parent="UI/Root"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200
+offset_top = -120
+offset_right = 200
+offset_bottom = -90
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+
+[node name="StormVignette" type="ColorRect" parent="UI/Root"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.1, 0.15, 0.2, 0.0)
+mouse_filter = 2

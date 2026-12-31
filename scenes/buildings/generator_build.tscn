@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/building.gd" id=1]
+[ext_resource type="Material" path="res://assets/materials/generator.tres" id=2]
+
+[sub_resource type="CylinderMesh" id=1]
+height = 1.0
+top_radius = 0.5
+bottom_radius = 0.5
+
+[sub_resource type="CylinderShape3D" id=2]
+height = 1.0
+radius = 0.5
+
+[node name="Generator" type="StaticBody3D"]
+script = ExtResource(1)
+building_id = "generator"
+cost_materials = 10
+power_per_sec = 1.2
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource(1)
+material_override = ExtResource(2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource(2)

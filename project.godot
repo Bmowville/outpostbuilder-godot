@@ -11,9 +11,87 @@ config_version=5
 [application]
 
 config/name="OutpostBuilder"
+run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
-run/main_scene="uid://b5cskwegml6hr"
+
+[input]
+build_mode_toggle={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":66)]
+}
+rotate_build={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":82)]
+}
+cancel_build={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":4194305)]
+}
+place_build={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"button_index":1)]
+}
+delete_build={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"button_index":2)]
+}
+select_floor={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":49)]
+}
+select_wall={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":50)]
+}
+select_generator={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":51)]
+}
+select_extractor={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":52)]
+}
+select_battery={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":53)]
+}
+rts_pan_up={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":87)]
+}
+rts_pan_down={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":83)]
+}
+rts_pan_left={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":65)]
+}
+rts_pan_right={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":68)]
+}
+rts_rotate_left={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":81)]
+}
+rts_rotate_right={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":69)]
+}
+rts_zoom_in={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"button_index":4)]
+}
+rts_zoom_out={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"button_index":5)]
+}
+toggle_edge_scroll={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":84)]
+}
 
 [physics]
 
