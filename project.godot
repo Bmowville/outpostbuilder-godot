@@ -15,6 +15,13 @@ run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[display]
+
+window/size/viewport_width=1152
+window/size/viewport_height=648
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
 [input]
 build_mode_toggle={
 "deadzone": 0.5,
@@ -99,4 +106,4 @@ toggle_edge_scroll={
 
 [rendering]
 
-rendering_device/driver.windows="d3d12"
+renderer/rendering_method.web="gl_compatibility"

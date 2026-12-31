@@ -1,7 +1,8 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
 [resource]
-albedo_color = Color(0.1, 0.5, 0.35, 0.5)
+albedo_color = Color(0.12, 0.74, 0.43, 1.0)
 roughness = 1.0
 metallic = 0.0
-transparency = 1
+emission_enabled = true
+emission = Color(0.02, 0.25, 0.12, 1)

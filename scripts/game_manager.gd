@@ -60,10 +60,10 @@ func _update_lighting() -> void:
         return
     var sun := get_node_or_null(sun_path) as DirectionalLight3D
     if sun:
-        var sun_angle = 90.0 - time_of_day * 360.0
+        var sun_angle = -42.0 + 30.0 * cos(time_of_day * TAU)
         sun.rotation_degrees = Vector3(sun_angle, 35.0, 0.0)
         var daylight = clamp(-cos(time_of_day * TAU), 0.0, 1.0)
-        sun.light_energy = lerp(0.2, 2.8, daylight)
+        sun.light_energy = lerp(0.3, 1.2, daylight)
         sun.light_color = Color(1.0, 0.95, 0.9).lerp(Color(0.5, 0.6, 0.9), 1.0 - daylight)
 
     if environment_path != NodePath(""):
@@ -120,5 +120,8 @@ func get_time_string() -> String:
 
 func get_objective_text() -> String:
     if tier < 2:
-        return "Objective: Build 2 Generators and store 20 Materials to reach Tier 2"
-    return "Objective: Tier 2 unlocked"
+        return "Press B then 3. Build two generators. Keep 20 materials."
+    for item in _buildings:
+        if is_instance_valid(item) and item.get("building_id") == "extractor":
+            return "Mining in progress. Add batteries to store more power."
+    return "Tier 2 unlocked. Place an extractor on a green patch."

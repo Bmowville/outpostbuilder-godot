@@ -1,0 +1,60 @@
+name: Game and browser build
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install the Godot 4.6 editor
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/godotengine/godot/releases/download/4.6-stable/Godot_v4.6-stable_linux.x86_64.zip -o engine.zip
+          echo '6bcc59dfd1d670e918c77eae06e82b9dc5699de13d353dc3a4b3b6b307b6dc06  engine.zip' | sha256sum -c -
+          unzip -q engine.zip
+          mv Godot_v4.6-stable_linux.x86_64 godot
+          chmod +x godot
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Check building, mining and power
+        run: |
+          godot --headless --editor --import
+          timeout 75 godot --headless --script res://tests/gameplay.gd 2>&1 | tee "$RUNNER_TEMP/game.log"
+          grep -q 'PASS: placement' "$RUNNER_TEMP/game.log"
+          if grep -q 'SCRIPT ERROR' "$RUNNER_TEMP/game.log"; then exit 1; fi
+      - name: Build for browsers
+        run: |
+          curl -fsSL --retry 3 https://github.com/godotengine/godot/releases/download/4.6-stable/Godot_v4.6-stable_export_templates.tpz -o "$RUNNER_TEMP/templates.zip"
+          echo "3b30ac8c1772f25f5dfa5f65922cab0a90e7b960176891237c5772515ebccc46  $RUNNER_TEMP/templates.zip" | sha256sum -c -
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.6.stable" export
+          unzip -jq "$RUNNER_TEMP/templates.zip" templates/web_nothreads_release.zip -d "$HOME/.local/share/godot/export_templates/4.6.stable"
+          godot --headless --export-release Web export/index.html
+          test -s export/index.wasm && test -s export/index.pck
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: export
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Publish the checked game
+        id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
